@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Square Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #84fab0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .square-box {
+      width: 90%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #5a189a;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    input:focus {
+      border-color: #7b2cbf;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+      color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f1f1f1;
+      display: none;
+    }
+
+    .result h2 {
+      color: #4361ee;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="square-box">
+    <h1>Square Calculator</h1>
+    <p>Find the square of a number</p>
+
+    <label>Enter a number</label>
+    <input type="number" id="num" placeholder="e.g. 5">
+
+    <button onclick="findSquare()">Calculate Square</button>
+
+    <div class="result" id="resultBox">
+      <h2>Result: <span id="squareResult"></span></h2>
+    </div>
+  </div>
+
+  <script>
+    function findSquare() {
+      const num = document.getElementById("num").value;
+
+      if (num === "") {
+        alert("Please enter a number");
+        return;
+      }
+
+      const square = num * num;
+      document.getElementById("squareResult").innerText = square;
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

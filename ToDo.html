@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Manager</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+    }
+
+    .task-app {
+        background: #111827;
+        width: 480px;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    }
+
+    .task-app h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+        background: linear-gradient(to right, #38bdf8, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .input-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: #1f2933;
+        color: #fff;
+    }
+
+    input::placeholder {
+        color: #9ca3af;
+    }
+
+    button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: linear-gradient(to right, #38bdf8, #6366f1);
+        color: #fff;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        opacity: 0.85;
+        transform: scale(1.05);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        text-align: left;
+        padding: 10px;
+        font-size: 14px;
+        color: #cbd5f5;
+        border-bottom: 1px solid #374151;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #1f2937;
+        font-size: 14px;
+    }
+
+    .delete-btn {
+        background: linear-gradient(to right, #ef4444, #dc2626);
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+
+    .delete-btn:hover {
+        opacity: 0.85;
+    }
+
+    .date {
+        color: #93c5fd;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="task-app">
+    <h1> Task Manager</h1>
+
+    <div class="input-group">
+        <input type="text" id="task" placeholder="Enter task">
+        <input type="date" id="date">
+    </div>
+    <button onclick="addTask()">Add Task</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="taskList"></tbody>
+    </table>
+</div>
+
+<script>
+    function addTask() {
+        const task = document.getElementById("task").value;
+        const date = document.getElementById("date").value;
+
+        if (task === "" || date === "") {
+            alert("Please enter task and date");
+            return;
+        }
+
+        const list = document.getElementById("taskList");
+        const row = list.insertRow();
+
+        row.innerHTML = `
+            <td>${task}</td>
+            <td class="date">${date}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+            </td>
+        `;
+
+        document.getElementById("task").value = "";
+        document.getElementById("date").value = "";
+    }
+
+    function deleteTask(btn) {
+        btn.closest("tr").remove();
+    }
+</script>
+
+</body>
+</html>

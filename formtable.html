@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Person Details Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #74ebd5, #9face6);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        width: 600px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    /* SMALL SKY BLUE BUTTON */
+    button {
+        width: 120px;
+        padding: 8px;
+        background: #00bfff; /* Sky Blue */
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+        box-shadow: 0 5px 12px rgba(0, 191, 255, 0.6);
+        transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+        background: #009acd;
+        transform: translateY(-2px);
+    }
+
+    table {
+        width: 100%;
+        margin-top: 25px;
+        border-collapse: collapse;
+        font-size: 16px;
+    }
+
+    th {
+        background: #4a90e2;
+        color: white;
+        padding: 14px;
+    }
+
+    td {
+        padding: 14px;
+        text-align: center;
+        background: #f9f9f9;
+    }
+
+    tr:nth-child(even) td {
+        background: #e6f0ff;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Person Details</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="age" placeholder="Enter Age">
+    <input type="text" id="contact" placeholder="Enter Contact">
+
+    <button onclick="addData()">Add</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Contact</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+    function addData() {
+        let name = document.getElementById("name").value;
+        let age = document.getElementById("age").value;
+        let contact = document.getElementById("contact").value;
+
+        if (name === "" || age === "" || contact === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let table = document.getElementById("tableBody");
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = name;
+        row.insertCell(1).innerText = age;
+        row.insertCell(2).innerText = contact;
+
+        document.getElementById("name").value = "";
+        document.getElementById("age").value = "";
+        document.getElementById("contact").value = "";
+    }
+</script>
+
+</body>
+</html>

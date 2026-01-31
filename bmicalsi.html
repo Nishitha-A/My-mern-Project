@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b486b, #1f3c88, #0f2027);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .bmi-card {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .bmi-card h1 {
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+
+    .bmi-card p {
+      color: #cfd9df;
+      margin-bottom: 25px;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    label {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: block;
+      color: #e0e0e0;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+    }
+
+    .result h2 {
+      margin-bottom: 8px;
+      color: #00c6ff;
+    }
+
+    .result span {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bmi-card">
+    <h1>BMI Calculator</h1>
+    <p>Calculate your Body Mass Index</p>
+
+    <div class="input-group">
+      <label>Height (in feet)</label>
+      <input type="number" id="height" placeholder="e.g. 5.6" step="0.1">
+    </div>
+
+    <div class="input-group">
+      <label>Weight (in kg)</label>
+      <input type="number" id="weight" placeholder="e.g. 60">
+    </div>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="result" id="resultBox">
+      <h2>Your BMI: <span id="bmiValue"></span></h2>
+      <p>Status: <span id="bmiStatus"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function calculateBMI() {
+      const heightFeet = parseFloat(document.getElementById("height").value);
+      const weightKg = parseFloat(document.getElementById("weight").value);
+
+      if (!heightFeet || !weightKg) {
+        alert("Please enter valid height and weight");
+        return;
+      }
+
+      // Convert feet to meters
+      const heightMeters = heightFeet * 0.3048;
+      const bmi = (weightKg / (heightMeters * heightMeters)).toFixed(2);
+
+      let status = "";
+
+      if (bmi < 18.5) {
+        status = "Underweight";
+      } else if (bmi < 25) {
+        status = "Normal";
+      } else if (bmi < 30) {
+        status = "Overweight";
+      } else {
+        status = "Obese";
+      }
+
+      document.getElementById("bmiValue").innerText = bmi;
+      document.getElementById("bmiStatus").innerText = status;
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

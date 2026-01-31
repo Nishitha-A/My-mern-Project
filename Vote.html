@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting Machine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb, #89f7fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #003049;
+    }
+
+    .vote-box {
+      width: 90%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #023e8a;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .candidates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .candidate {
+      background: linear-gradient(135deg, #48cae4, #90dbf4);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    .candidate h3 {
+      margin-bottom: 10px;
+      color: #023047;
+    }
+
+    .candidate button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #0077b6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .candidate button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .results {
+      background: #e0fbfc;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .results h2 {
+      color: #005f73;
+      margin-bottom: 15px;
+    }
+
+    .results p {
+      font-weight: bold;
+      margin: 6px 0;
+    }
+
+    .winner {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #2a9d8f;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="vote-box">
+    <h1>Online Voting Machine</h1>
+    <p>Cast your vote and see the live results</p>
+
+    <div class="candidates">
+      <div class="candidate">
+        <h3>Candidate A</h3>
+        <button onclick="vote('A')">Vote</button>
+      </div>
+
+      <div class="candidate">
+        <h3>Candidate B</h3>
+        <button onclick="vote('B')">Vote</button>
+      </div>
+
+      <div class="candidate">
+        <h3>Candidate C</h3>
+        <button onclick="vote('C')">Vote</button>
+      </div>
+    </div>
+
+    <div class="results">
+      <h2>Vote Count</h2>
+      <p>Candidate A: <span id="voteA">0</span></p>
+      <p>Candidate B: <span id="voteB">0</span></p>
+      <p>Candidate C: <span id="voteC">0</span></p>
+
+      <div class="winner" id="winnerText">
+        No winner yet
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let votes = {
+      A: 0,
+      B: 0,
+      C: 0
+    };
+
+    function vote(candidate) {
+      votes[candidate]++;
+
+      document.getElementById("voteA").innerText = votes.A;
+      document.getElementById("voteB").innerText = votes.B;
+      document.getElementById("voteC").innerText = votes.C;
+
+      showWinner();
+    }
+
+    function showWinner() {
+      let maxVotes = Math.max(votes.A, votes.B, votes.C);
+      let winner = "Tie";
+
+      if (votes.A === maxVotes && votes.A !== votes.B && votes.A !== votes.C) {
+        winner = "Candidate A";
+      } else if (votes.B === maxVotes && votes.B !== votes.A && votes.B !== votes.C) {
+        winner = "Candidate B";
+      } else if (votes.C === maxVotes && votes.C !== votes.A && votes.C !== votes.B) {
+        winner = "Candidate C";
+      }
+
+      document.getElementById("winnerText").innerText =
+        maxVotes === 0 ? "No winner yet" : "Winner: " + winner;
+    }
+  </script>
+
+</body>
+</html>

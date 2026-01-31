@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Account Balance Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color:#eaf6f6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    padding:25px;
+    border-radius:15px;
+    width:320px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#00f5d4;
+}
+
+/* Buttons */
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(135deg, #00f5d4, #00bbf9);
+    color:#002;
+    font-weight:bold;
+    cursor:pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    box-shadow:0 0 15px #00f5d4;
+}
+
+/* Output box */
+.output{
+    margin-top:18px;
+    background: rgba(255,255,255,0.1);
+    padding:12px;
+    border-radius:10px;
+    color:#eaffff;
+    font-size:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Bank Account</h2>
+
+    <button onclick="depositMoney()">Deposit ₹1000</button>
+    <button onclick="withdrawMoney()">Withdraw ₹200</button>
+    <button onclick="showBalance()">Check Balance</button>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+function createAccount(iniAmount) {
+    let balance = iniAmount;
+    return {
+        deposit(amount) {
+            balance = balance + amount;
+            return balance;
+        },
+        withdraw(amount) {
+            balance = balance - amount;
+            return balance;
+        },
+        getBalance() {
+            return balance;
+        }
+    };
+}
+
+const account = createAccount(5000);
+
+function depositMoney(){
+    document.getElementById("output").innerText =
+        "Balance after deposit: ₹" + account.deposit(1000);
+}
+
+function withdrawMoney(){
+    document.getElementById("output").innerText =
+        "Balance after withdrawal: ₹" + account.withdraw(200);
+}
+
+function showBalance(){
+    document.getElementById("output").innerText =
+        "Current Balance: ₹" + account.getBalance();
+}
+</script>
+
+</body>
+</html>

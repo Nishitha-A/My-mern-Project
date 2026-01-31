@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Portfolio | Dark Ocean</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #020024, #040b3a, #0a3d62);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:bgMove 10s ease infinite alternate;
+}
+
+@keyframes bgMove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.portfolio{
+    width:90%;
+    max-width:900px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius:22px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    overflow:hidden;
+    animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.header{
+    text-align:center;
+    padding:40px 20px;
+    background: linear-gradient(135deg, #021b79, #0575e6);
+}
+
+.header img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:4px solid #00d4ff;
+    object-fit:cover;
+    margin-bottom:15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.header h1{
+    color:#fff;
+    font-size:28px;
+}
+
+.header p{
+    color:#ccefff;
+    font-size:15px;
+}
+
+.content{
+    padding:30px;
+}
+
+.section{
+    margin-bottom:25px;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.section h2{
+    color:#00d4ff;
+    margin-bottom:15px;
+    border-left:4px solid #00d4ff;
+    padding-left:10px;
+}
+
+.section p, .section li{
+    color:#e0f7ff;
+    font-size:15px;
+    line-height:1.7;
+}
+
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    padding:8px 16px;
+    background: linear-gradient(135deg, #0575e6, #00d4ff);
+    color:#002;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:600;
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.skill:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #00d4ff;
+}
+
+
+.project-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:20px;
+}
+
+.project-card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px #00d4ff;
+}
+
+.project-card h3{
+    color:#00d4ff;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.project-card p{
+    color:#e0f7ff;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+
+.project-card span{
+    font-size:13px;
+    color:#9adfff;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    background: rgba(0,0,0,0.4);
+    color:#9adfff;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="portfolio">
+
+    <div class="header">
+        <img src="https://i.imgur.com/6VBx3io.png" alt="Profile">
+        <h1>Nishitha A</h1>
+        <p>Student | Web Enthusiast</p>
+    </div>
+
+    <div class="content">
+
+        <div class="section">
+            <h2>About Me</h2>
+            <p>
+                I am a motivated student passionate about technology and web design.
+                I enjoy creating visually appealing, responsive, and user-friendly websites.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Skills</h2>
+            <div class="skills">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Projects</h2>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <h3>Virtual Personal Trainer</h3>
+                    <p>Workout guidance and progress tracking web application.</p>
+                    <span>HTML • CSS • JavaScript</span>
+                </div>
+
+                <div class="project-card">
+                    <h3>Browser History Management</h3>
+                    <p>Forward/backward navigation using Stack and Linked List.</p>
+                    <span>C++ • DSA</span>
+                </div>
+
+                <div class="project-card">
+                    <h3>Personal Task Manager</h3>
+                    <p>To-do list with date selection and task handling.</p>
+                    <span>HTML • CSS • JavaScript</span>
+                </div>
+
+                <div class="project-card">
+                    <h3>Crypto Price Tracker</h3>
+                    <p>Live crypto prices using API with dark UI.</p>
+                    <span>JavaScript • API</span>
+                </div>
+
+                <div class="project-card">
+                    <h3>DSA & File Handling</h3>
+                    <p>Stack, Queue, Linked List, Hashing & File I/O.</p>
+                    <span>C++ • DSA</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Contact</h2>
+            <p>Email: nishitha@email.com</p>
+            <p>Phone: +91 9876543210</p>
+            <p>LinkedIn: linkedin.com/in/nishitha-a</p>
+            <p>GitHub: github.com/nishitha-a</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Nishitha | Portfolio
+    </div>
+
+</div>
+
+</body>
+</html>
